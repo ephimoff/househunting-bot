@@ -1,0 +1,2 @@
+"""Hypofriend API client package."""
+

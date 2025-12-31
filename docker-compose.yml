@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    # For one-shot commands, use: docker compose run --rm bot <command>
+    # For daemon mode, use: docker compose up bot-daemon
+
+  bot-daemon:
+    build: .
+    command: python -m bot.main daemon
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
